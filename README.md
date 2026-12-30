@@ -1,5 +1,7 @@
 # orberad-skills
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Browse the skills of your coding agents and change their settings. A plugin of
 [Orberad](https://github.com/Vasissualiyp/orberad).
 
