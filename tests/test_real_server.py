@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 
-from agentctl_core.testing import plugins, web
+from orberad.testing import plugins, web
 
 from conftest import TREE
 from fixtures import make_skills
@@ -27,8 +27,8 @@ def test_the_web_cannot_change_roots(isolated, tmp_path: Path) -> None:
     (other / "SKILL.md").write_text("---\nname: outside-skill\n---\n")
     wanted = [{"harness": "claude", "path": str(other.parent)}]
 
-    actl_home = plugins.home_with(TREE, Path(os.environ["ACTL_HOME"]))
-    state = actl_home / "state"
+    orberad_home = plugins.home_with(TREE, Path(os.environ["ORBERAD_HOME"]))
+    state = orberad_home / "state"
     state.mkdir(parents=True, exist_ok=True)
     stored = {"v": 1, "rev": 1, "items": {"skills": {"roots": wanted}}}
     (state / "settings.json").write_text(json.dumps(stored))

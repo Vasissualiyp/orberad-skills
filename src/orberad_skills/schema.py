@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from actl_skills import limits, values
-from actl_skills.discover import read_regular
+from orberad_skills import limits, values
+from orberad_skills.discover import read_regular
 
 
 class SchemaError(ValueError):

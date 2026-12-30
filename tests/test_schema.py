@@ -3,8 +3,8 @@ import os
 
 import pytest
 
-from actl_skills import schema
 from fixtures import make_skills
+from orberad_skills import schema
 
 
 def _one(**over):

@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import expect
 
 SIZES = {"desktop": {"viewport": {"width": 1280, "height": 800}}, "phone": browser.PHONE}
@@ -44,7 +44,7 @@ def test_list_open_change_override_reset_and_stale(app):
         _button(page, "Save").click()
         _toast(page, "Saved")
         expect(_row(page, "relay-build").locator(".sk-chip")).to_have_text(["settings", "changed"])
-        assert json.loads(app.actl("skills", "get", "relay-build"))["parallel"] == 2
+        assert json.loads(app.orberad("skills", "get", "relay-build"))["parallel"] == 2
 
         page.locator(".sk-group select").select_option("g-demo-project")
         expect(page.locator(".sk-group select")).to_have_value("g-demo-project")
@@ -69,7 +69,7 @@ def test_list_open_change_override_reset_and_stale(app):
 
         page.locator(".sk-group select").select_option("")
         expect(_field(page, "push").locator("input")).not_to_be_checked()
-        app.actl("skills", "set", "relay-build", "push=true")
+        app.orberad("skills", "set", "relay-build", "push=true")
         _field(page, "parallel").locator("input").fill("4")
         watch.allow("409")
         _button(page, "Save").click()
@@ -114,9 +114,9 @@ def test_local_errors_discard_and_keyboard(app):
 @pytest.mark.parametrize("theme", ["light", "dark"])
 @pytest.mark.parametrize("size", ["desktop", "phone"])
 def test_pictures(app, tmp_path, size, theme):
-    shots = Path(os.environ.get("ACTL_SHOTS") or tmp_path)
+    shots = Path(os.environ.get("ORBERAD_SHOTS") or tmp_path)
     with app.page(SIZES[size], theme) as (page, watch):
-        app.actl("skills", "set", "relay-build", "parallel=2")
+        app.orberad("skills", "set", "relay-build", "parallel=2")
         app.open(page, "?skill=relay-build")
         expect(page.locator(".sk-field")).to_have_count(8)
         shots.mkdir(parents=True, exist_ok=True)

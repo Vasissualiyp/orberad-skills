@@ -18,8 +18,8 @@ commands = []
 services = []
 
 [entry]
-python = "actl_skills:contributor"
-node = "actl_skills.node:contributor"
+python = "orberad_skills:contributor"
+node = "orberad_skills.node:contributor"
 
 [uses]
 network = []

@@ -1,4 +1,4 @@
-"""A real `actl web serve --fixture` with the plugin and the fixture skills, and paired pages."""
+"""A real `orberad web serve --fixture` with the plugin and the fixture skills, and paired pages."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins
-from agentctl_core.testing.web import PERSON
+from orberad.testing import browser, plugins
+from orberad.testing.web import PERSON
 
 from conftest import TREE
 from fixtures import make_skills
@@ -41,7 +41,7 @@ class App:
         page.goto(f"{self.server.url.rstrip('/')}/app/x/skills{query}")
         page.locator(".sk-row").first.wait_for()
 
-    def actl(self, *args: str) -> str:
+    def orberad(self, *args: str) -> str:
         done = subprocess.run(
             [sys.executable, "-P", "-c", PERSON, *args],
             capture_output=True,
@@ -56,5 +56,5 @@ class App:
 def app(isolated):
     home = Path(os.environ["HOME"])
     make_skills.build(home)
-    with plugins.fixture_server(TREE, home=Path(os.environ["ACTL_HOME"])) as server:
+    with plugins.fixture_server(TREE, home=Path(os.environ["ORBERAD_HOME"])) as server:
         yield App(server)

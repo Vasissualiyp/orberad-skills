@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from actl_skills import discover, limits
+from orberad_skills import discover, limits
 
 
 def _make(root: Path, name: str, text: str = "---\ndescription: d\n---\n") -> Path:

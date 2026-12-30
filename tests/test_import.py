@@ -5,12 +5,12 @@ import stat
 from pathlib import Path
 
 import pytest
-from agentctl_core import groups
-from agentctl_core.kernel.errors import Conflict, NotFound, Refused
-from agentctl_core.kernel.types import Actor
+from orberad import groups
+from orberad.kernel.errors import Conflict, NotFound, Refused
+from orberad.kernel.types import Actor
 
-from actl_skills import importer, service
 from fixtures import make_skills
+from orberad_skills import importer, service
 
 
 @pytest.fixture
@@ -55,7 +55,7 @@ def _reasons(report):
 def test_a_dry_run_writes_nothing(ctx, old):
     report = _run(ctx, old)
     assert report["dry_run"] is True and report["written"]
-    assert not (Path(os.environ["ACTL_HOME"]) / "state/plugins/skills/values.json").exists()
+    assert not (Path(os.environ["ORBERAD_HOME"]) / "state/plugins/skills/values.json").exists()
 
 
 def test_import_of_a_read_only_tree(ctx, old):

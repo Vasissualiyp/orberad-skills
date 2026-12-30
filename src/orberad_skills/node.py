@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.contrib import NodeOp
+from orberad.kernel.contrib import NodeOp
 
-from actl_skills.store import NodeOps
+from orberad_skills.store import NodeOps
 
 
 class NodeExtension:

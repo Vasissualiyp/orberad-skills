@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import AssetBundle, CliCommand, Policy, Route
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.contrib import AssetBundle, CliCommand, Policy, Route
+from orberad.kernel.lazy import lazy
 
-from actl_skills import node, runtime
-from actl_skills.store import NodeOps
+from orberad_skills import node, runtime
+from orberad_skills.store import NodeOps
 
 STATIC = Path(__file__).parent / "static"
 
@@ -36,12 +36,12 @@ class Extension:
         command = CliCommand(
             "skills",
             "skills of your agents and their settings",
-            "actl_skills.cli:COMMAND",
+            "orberad_skills.cli:COMMAND",
             inside_agent="allow",
         )
         api.points.contribute("core.cli", command)
         for method, path, handler, policy in _ROUTES:
-            target = lazy(f"actl_skills.routes:{handler}")
+            target = lazy(f"orberad_skills.routes:{handler}")
             api.points.contribute("core.routes", Route(method, path, target, policy))
         if (STATIC / "page.js").is_file():
             bundle = AssetBundle(

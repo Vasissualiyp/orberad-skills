@@ -2,14 +2,14 @@ import json
 import stat
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.errors import Conflict, Refused
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.types import Actor
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.errors import Conflict, Refused
+from orberad.kernel.journal import Journal
+from orberad.kernel.store import JsonStore
+from orberad.kernel.types import Actor
 
-from actl_skills import limits
-from actl_skills.store import NodeOps, actor_from, actor_payload, check_values
+from orberad_skills import limits
+from orberad_skills.store import NodeOps, actor_from, actor_payload, check_values
 
 PERSON = actor_payload(Actor("cli", human=True))
 

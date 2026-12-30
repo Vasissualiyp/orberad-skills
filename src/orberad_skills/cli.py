@@ -1,4 +1,4 @@
-"""`actl skills`: list, show, get, set, reset and import."""
+"""`orberad skills`: list, show, get, set, reset and import."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ import sys
 from collections.abc import Mapping
 from typing import Any, TextIO
 
-from agentctl_core import groups
-from agentctl_core.agents.rails import cli_actor
-from agentctl_core.kernel.errors import Conflict, Refused
+from orberad import groups
+from orberad.agents.rails import cli_actor
+from orberad.kernel.errors import Conflict, Refused
 
-from actl_skills import importer, service
-from actl_skills.store import AGENT_REFUSAL
-from actl_skills.values import FieldError, parse_text
+from orberad_skills import importer, service
+from orberad_skills.store import AGENT_REFUSAL
+from orberad_skills.values import FieldError, parse_text
 
 _CHANGES = ("set", "reset", "import")
 

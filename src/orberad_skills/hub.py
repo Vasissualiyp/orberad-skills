@@ -6,14 +6,14 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.kernel.clock import Clock, iso
-from agentctl_core.kernel.config import Config, View
-from agentctl_core.kernel.errors import Refused, StoreError
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.types import Actor
+from orberad.kernel.clock import Clock, iso
+from orberad.kernel.config import Config, View
+from orberad.kernel.errors import Refused, StoreError
+from orberad.kernel.store import JsonStore
+from orberad.kernel.types import Actor
 
-from actl_skills import limits
-from actl_skills.store import NodeOps, actor_payload, entry_of, row_of
+from orberad_skills import limits
+from orberad_skills.store import NodeOps, actor_payload, entry_of, row_of
 
 TIMEOUT_S = 20.0
 
@@ -38,11 +38,11 @@ class Hub:
         own: str | None = None,
     ) -> None:
         if own is None:
-            from agentctl_core.hosts.inventory import hosts
+            from orberad.hosts.inventory import hosts
 
             own = hosts()[0].name
         if call is None:
-            from agentctl_core.hosts.node import call
+            from orberad.hosts.node import call
         view = config if isinstance(config, View) else View(config)
         self.name: str = view.get("fleet.hub") or own
         self.local: bool = self.name == own

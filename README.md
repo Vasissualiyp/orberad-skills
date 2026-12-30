@@ -1,7 +1,7 @@
-# actl-skills
+# orberad-skills
 
 Browse the skills of your coding agents and change their settings. A plugin of
-[agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+[Orberad](https://github.com/Vasissualiyp/orberad).
 
 ![The Skills page: one skill open with a form for its settings](docs/screenshots/desktop.png)
 
@@ -15,34 +15,34 @@ project group override single fields, and gives a skill's own scripts the effect
 
 ## What you need
 
-- agentctl-core, interface 1.12 or newer (below 2). No other plugin, program, service or Python package.
+- Orberad, interface 1.12 or newer (below 2). No other plugin, program, service or Python package.
 - Skills that declare settings, if you want forms. Without a schema a skill is only listed.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) and check it with `actl doctor`.
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad) and check it with `orberad doctor`.
 2. Add the plugin. It shows what it declares and asks before it installs:
 
    ```
-   actl plugin add https://github.com/Vasissualiyp/actl-skills
+   orberad plugin add https://github.com/Vasissualiyp/orberad-skills
    ```
 
-3. If the web server runs, `actl web restart`.
-4. See that it works: `actl skills` lists your skills, and the web has a *Skills* page.
+3. If the web server runs, `orberad web restart`.
+4. See that it works: `orberad skills` lists your skills, and the web has a _Skills_ page.
 
 **From a checkout** instead of step 2:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-skills"]
+paths = ["~/src/orberad-skills"]
 ```
 
 **Update, switch off, remove** (restart the web server after each):
 
 ```
-actl plugin update skills
-actl plugin disable skills     # back on: actl plugin enable skills
-actl plugin remove skills      # --purge also deletes its state and settings
+orberad plugin update skills
+orberad plugin disable skills     # back on: orberad plugin enable skills
+orberad plugin remove skills      # --purge also deletes its state and settings
 ```
 
 On several machines, set `[fleet] hub` in core's config and install the plugin on the hub and on every machine
@@ -52,7 +52,7 @@ that reads or changes settings.
 
 ### The web page
 
-*Skills* in the menu (owner devices only) lists the skills and opens one in place: a form for its
+_Skills_ in the menu (owner devices only) lists the skills and opens one in place: a form for its
 settings, a project picker, where each value comes from, save and reset. `/` focuses the filter
 (shown from nine skills on), Ctrl or Cmd with Enter saves, Escape closes an unchanged skill.
 Model suggestions come from the harnesses; one that takes longer than 2 seconds to list its
@@ -60,19 +60,19 @@ models is left without suggestions for that opening, and any model name can stil
 
 ### Command line
 
-| command | does |
-|---|---|
-| `actl skills [ls]` | list the skills |
-| `actl skills show NAME [--group G] [--fresh]` | fields, values and where each comes from |
-| `actl skills get NAME [--group G] [--fresh]` | effective values as JSON |
-| `actl skills set NAME FIELD=VALUE... [--inherit FIELD] [--group G] [--expect-rev N]` | change values; an agent field is `KIND:MODEL` |
-| `actl skills reset NAME [--group G] [--expect-rev N]` | back to the inherited values |
-| `actl skills import DIR [--map OLD=GROUP] [--overwrite] [--yes]` | import settings files; a dry run without `--yes` |
+| command                                                                                 | does                                             |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `orberad skills [ls]`                                                                   | list the skills                                  |
+| `orberad skills show NAME [--group G] [--fresh]`                                        | fields, values and where each comes from         |
+| `orberad skills get NAME [--group G] [--fresh]`                                         | effective values as JSON                         |
+| `orberad skills set NAME FIELD=VALUE... [--inherit FIELD] [--group G] [--expect-rev N]` | change values; an agent field is `KIND:MODEL`    |
+| `orberad skills reset NAME [--group G] [--expect-rev N]`                                | back to the inherited values                     |
+| `orberad skills import DIR [--map OLD=GROUP] [--overwrite] [--yes]`                     | import settings files; a dry run without `--yes` |
 
 ### Reading settings from a skill
 
 ```sh
-actl skills get relay-build --group demo-project --json
+orberad skills get relay-build --group demo-project --json
 ```
 
 prints one JSON object with the effective value of every field. Exit codes: 0 success, 2 a bad schema or
@@ -88,11 +88,11 @@ The schema file and where the values are kept: [docs/schema.md](docs/schema.md).
 
 By default:
 
-| harness | directory |
-|---|---|
-| `claude` | `~/.claude/skills` |
+| harness    | directory                   |
+| ---------- | --------------------------- |
+| `claude`   | `~/.claude/skills`          |
 | `opencode` | `~/.config/opencode/skills` |
-| `codex` | `~/.codex/skills` |
+| `codex`    | `~/.codex/skills`           |
 
 Change the list with the `roots` setting (at most 10 entries; `roots = []` turns discovery off):
 
@@ -112,11 +112,11 @@ first root provides its files. At most 500 skills are read.
 
 ## Settings
 
-| Name | Default | Meaning |
-|---|---|---|
-| `[plugins.skills] roots` | the three directories above | where skills are searched; config files only |
-| `[fleet] hub` (core) | empty (this machine) | the machine that keeps the values |
-| `[models] deny`, `alias` (core) | none | models that cannot be used, and short names |
+| Name                            | Default                     | Meaning                                      |
+| ------------------------------- | --------------------------- | -------------------------------------------- |
+| `[plugins.skills] roots`        | the three directories above | where skills are searched; config files only |
+| `[fleet] hub` (core)            | empty (this machine)        | the machine that keeps the values            |
+| `[models] deny`, `alias` (core) | none                        | models that cannot be used, and short names  |
 
 ## Many machines
 
@@ -159,15 +159,15 @@ Nothing is offered. The node operations `skills.read` and `skills.write` are int
 
 ## Development
 
-Python 3.11 or newer and a checkout of agentctl-core. The plugin itself is not installed: the tests
+Python 3.11 or newer and a checkout of orberad. The plugin itself is not installed: the tests
 load it from this directory.
 
 ```sh
 python -m venv .venv && . .venv/bin/activate
-pip install -e "../agentctl-core[dev]"   # pytest, Playwright, ruff
+pip install -e "../orberad[dev]"   # pytest, Playwright, ruff
 playwright install chromium                    # for the browser tests
 
-python -m pytest -q                            # ACTL_SHOTS=DIR keeps the pictures
+python -m pytest -q                            # ORBERAD_SHOTS=DIR keeps the pictures
 node --test tests/js/*.test.mjs
 ```
 

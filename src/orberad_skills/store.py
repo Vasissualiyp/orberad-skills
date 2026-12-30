@@ -8,15 +8,15 @@ import math
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from agentctl_core.hosts.protocol import actor_from
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.clock import Clock, iso
-from agentctl_core.kernel.errors import Conflict, Refused
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.types import Actor, Event
+from orberad.hosts.protocol import actor_from
+from orberad.kernel import redact
+from orberad.kernel.clock import Clock, iso
+from orberad.kernel.errors import Conflict, Refused
+from orberad.kernel.journal import Journal
+from orberad.kernel.store import JsonStore
+from orberad.kernel.types import Actor, Event
 
-from actl_skills import limits
+from orberad_skills import limits
 
 AGENT_REFUSAL = "an agent may read skill settings, not change them"
 

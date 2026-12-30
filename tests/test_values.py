@@ -1,7 +1,7 @@
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_skills import schema, values
+from orberad_skills import schema, values
 
 
 def _field(**spec):

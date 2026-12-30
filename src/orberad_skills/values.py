@@ -8,13 +8,13 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel import redact
+from orberad.kernel.errors import Refused
 
-from actl_skills import limits
+from orberad_skills import limits
 
 if TYPE_CHECKING:
-    from actl_skills.schema import Schema
+    from orberad_skills.schema import Schema
 
 _TRUE = ("true", "yes", "1", "on")
 _FALSE = ("false", "no", "0", "off")

@@ -1,8 +1,8 @@
 import pytest
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import ModelInfo
+from orberad.kernel.errors import Refused
+from orberad.model.types import ModelInfo
 
-from actl_skills import models
+from orberad_skills import models
 
 
 def test_denied_and_default_are_left_out():

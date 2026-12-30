@@ -8,14 +8,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.config import Config, View
-from agentctl_core.kernel.errors import Ambiguous, NotFound, Refused
-from agentctl_core.kernel.types import Actor
-from agentctl_core.model.types import ModelInfo
+from orberad.kernel.config import Config, View
+from orberad.kernel.errors import Ambiguous, NotFound, Refused
+from orberad.kernel.types import Actor
+from orberad.model.types import ModelInfo
 
-from actl_skills import limits, models, runtime, schema, values
-from actl_skills.discover import Skill, discover, roots, short
-from actl_skills.hub import Answer, Hub
+from orberad_skills import limits, models, runtime, schema, values
+from orberad_skills.discover import Skill, discover, roots, short
+from orberad_skills.hub import Answer, Hub
 
 Schema = schema.Schema
 

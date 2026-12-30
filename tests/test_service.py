@@ -2,12 +2,12 @@ import threading
 import time
 
 import pytest
-from agentctl_core.kernel.errors import Ambiguous, Conflict, NotFound, Refused
-from agentctl_core.kernel.types import Actor
-from agentctl_core.model.types import ModelInfo
+from orberad.kernel.errors import Ambiguous, Conflict, NotFound, Refused
+from orberad.kernel.types import Actor
+from orberad.model.types import ModelInfo
 
-from actl_skills import models, service
-from actl_skills.hub import Answer
+from orberad_skills import models, service
+from orberad_skills.hub import Answer
 
 GROUPS = [
     {"id": "g-demo-project", "name": "Demo-project"},

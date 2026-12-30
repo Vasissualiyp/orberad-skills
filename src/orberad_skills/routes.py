@@ -5,11 +5,11 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from agentctl_core import groups
-from agentctl_core.web.http import HttpError, Request
+from orberad import groups
+from orberad.web.http import HttpError, Request
 
-from actl_skills import limits, service
-from actl_skills.cli import live_groups
+from orberad_skills import limits, service
+from orberad_skills.cli import live_groups
 
 _SAVE_KEYS = {"values", "expect_rev", "group", "via"}
 _RESET_KEYS = {"expect_rev", "group", "via"}

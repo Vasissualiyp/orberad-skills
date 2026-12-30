@@ -1,12 +1,12 @@
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.types import Actor
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.errors import Refused
+from orberad.kernel.journal import Journal
+from orberad.kernel.store import JsonStore
+from orberad.kernel.types import Actor
 
-from actl_skills.hub import Hub
-from actl_skills.store import NodeOps
+from orberad_skills.hub import Hub
+from orberad_skills.store import NodeOps
 
 ME = Actor("cli", human=True)
 ENTRY = {"values": {"a": 1}, "rev": 2, "at": "2030-01-01T00:00:00+00:00", "by": "cli"}

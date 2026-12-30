@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import * as L from '../../src/actl_skills/static/skillslogic.js';
+import * as L from '../../src/orberad_skills/static/skillslogic.js';
 
 const agentField = (o = {}) => ({
   id: 'spec',
@@ -128,7 +128,9 @@ test('modelSuggestions: ids, a missing kind and an error', () => {
   const f = agentField();
   assert.deepEqual(L.modelSuggestions(f, 'claude'), { ids: ['opus', 'sonnet'], error: null });
   assert.deepEqual(L.modelSuggestions({ type: 'agent' }, 'claude'), { ids: [], error: null });
-  const broken = agentField({ choices: { codex: { models: [], error: 'model list unavailable' } } });
+  const broken = agentField({
+    choices: { codex: { models: [], error: 'model list unavailable' } },
+  });
   assert.equal(L.modelSuggestions(broken, 'codex').error, 'model list unavailable');
 });
 

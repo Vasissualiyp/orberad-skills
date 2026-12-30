@@ -3,8 +3,8 @@ import os
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import pair
+from orberad.testing import plugins
+from orberad.testing.web import pair
 
 from conftest import TREE
 from fixtures import make_skills
@@ -17,7 +17,7 @@ RESET = f"{BASE}/skill/relay-build/reset"
 @pytest.fixture
 def server():
     make_skills.build(Path(os.environ["HOME"]))
-    with plugins.fixture_server(TREE, home=Path(os.environ["ACTL_HOME"])) as running:
+    with plugins.fixture_server(TREE, home=Path(os.environ["ORBERAD_HOME"])) as running:
         yield running
 
 
@@ -76,7 +76,7 @@ def test_who_may_change(server):
 def test_the_audit_file_names_fields_and_never_values(server):
     _save(server.session, {"branch_prefix": "private-words/"}, 0)
     _save(server.session, {"parallel": 9}, 1)
-    auth = Path(os.environ["ACTL_HOME"]) / "state"
+    auth = Path(os.environ["ORBERAD_HOME"]) / "state"
     lines = [
         line
         for path in auth.rglob("*audit*")

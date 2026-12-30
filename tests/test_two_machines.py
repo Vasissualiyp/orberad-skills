@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import fakessh, plugins
-from agentctl_core.testing.web import PERSON
+from orberad.testing import fakessh, plugins
+from orberad.testing.web import PERSON
 
 from conftest import TREE
 from fixtures import make_skills
@@ -19,18 +19,18 @@ STORE = "state/plugins/skills/values.json"
 @pytest.fixture
 def two(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     box1 = tmp_path / "box1"
-    box2 = Path(os.environ["ACTL_HOME"])
+    box2 = Path(os.environ["ORBERAD_HOME"])
     make_skills.build(box1)
     make_skills.build(Path(os.environ["HOME"]))
-    plugins.home_with(TREE, box1 / "actl")
+    plugins.home_with(TREE, box1 / "orberad")
     plugins.home_with(TREE, box2)
     down = tmp_path / "down"
     down.write_text("")
     script = fakessh.write_script(tmp_path)
     for name, value in fakessh.environment(script, {"box1": box1}, down).items():
         monkeypatch.setenv(name, value)
-    monkeypatch.setenv("ACTL_HOST_NAME", "box2")
-    node = json.dumps([sys.executable, "-P", "-m", "agentctl_core"])
+    monkeypatch.setenv("ORBERAD_HOST_NAME", "box2")
+    node = json.dumps([sys.executable, "-P", "-m", "orberad"])
     (box2 / "config").mkdir(parents=True, exist_ok=True)
     (box2 / "config" / "config.toml").write_text(
         f'[fleet]\nhub = "box1"\n[[hosts]]\nname = "box1"\nnode = {node}\n'
@@ -47,7 +47,7 @@ def two(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         assert done.returncode == code, (args, done.returncode, done.stdout, done.stderr)
         return done
 
-    return run, box1 / "actl", box2, down
+    return run, box1 / "orberad", box2, down
 
 
 def test_settings_are_written_and_read_on_the_hub(two):

@@ -7,17 +7,17 @@ import shutil
 from pathlib import Path
 
 import pytest
-from agentctl_core import builtin
-from agentctl_core.agents import records
-from agentctl_core.kernel import config as configuration
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad import builtin
+from orberad.agents import records
+from orberad.kernel import config as configuration
+from orberad.kernel.boot import boot
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
-from actl_skills import runtime
 from fixtures import make_skills
+from orberad_skills import runtime
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 TREE = Path(__file__).resolve().parent.parent
 
 
@@ -30,11 +30,11 @@ def fresh_context(isolated, monkeypatch: pytest.MonkeyPatch):
 
 
 @pytest.fixture(autouse=True)
-def no_real_harness(isolated, actl_stubs: Path) -> None:
+def no_real_harness(isolated, orberad_stubs: Path) -> None:
     """Core lists a harness's models by running it. Core's isolation puts a failing stub of each
     first on PATH, and every process a test starts inherits it: no test may reach a real one."""
     for name in ("claude", "codex", "opencode"):
-        assert shutil.which(name) == str(actl_stubs / name), name
+        assert shutil.which(name) == str(orberad_stubs / name), name
 
 
 @pytest.fixture

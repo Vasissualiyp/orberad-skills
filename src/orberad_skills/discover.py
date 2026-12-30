@@ -10,7 +10,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
-from actl_skills import limits
+from orberad_skills import limits
 
 SKILL_FILE = "SKILL.md"
 _DESCRIPTION_CAP = 400
@@ -34,7 +34,7 @@ def roots(
     given = settings.get("roots")
     if given is None:
         given = [{"harness": h, "path": p} for h, p in limits.DEFAULT_ROOTS]
-    log = log or logging.getLogger("actl.skills")
+    log = log or logging.getLogger("orberad.skills")
     if not isinstance(given, list):
         log.warning("roots must be an array of tables; no skills are read")
         return ()

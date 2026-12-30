@@ -13,13 +13,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import Conflict, NotFound, Refused
+from orberad.kernel import redact
+from orberad.kernel.errors import Conflict, NotFound, Refused
 
-from actl_skills import limits, schema, service
-from actl_skills.discover import discover
-from actl_skills.store import check_values
-from actl_skills.values import FieldError, check
+from orberad_skills import limits, schema, service
+from orberad_skills.discover import discover
+from orberad_skills.store import check_values
+from orberad_skills.values import FieldError, check
 
 _CAP = 64 * 1024
 

@@ -8,13 +8,13 @@ import time
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.model.types import ModelInfo
+from orberad.kernel.errors import NotFound, Refused
+from orberad.model.types import ModelInfo
 
 
 def resolve(kind: str, model: str) -> str:
     """The model an alias stands for; Refused("denied_model") when it is not allowed."""
-    from agentctl_core.agents import models, records
+    from orberad.agents import models, records
 
     try:
         return models.resolve(kind, model) or model
@@ -27,7 +27,7 @@ def resolve(kind: str, model: str) -> str:
 
 
 def denied(model: str) -> bool:
-    from agentctl_core.agents import models
+    from orberad.agents import models
 
     return models.denied(model)
 

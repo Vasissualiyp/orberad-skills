@@ -5,10 +5,10 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from agentctl_core.kernel.clock import Clock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import Clock
+from orberad.kernel.store import JsonStore
 
-from actl_skills.store import NodeOps
+from orberad_skills.store import NodeOps
 
 
 @dataclass

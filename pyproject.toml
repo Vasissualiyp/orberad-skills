@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-skills"
+name = "orberad-skills"
 version = "0.1.0"
 description = "Browse the skills of your coding agents and edit their settings."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_skills"]
+packages = ["src/orberad_skills"]
 
 [tool.ruff]
 line-length = 100
