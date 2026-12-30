@@ -1,0 +1,215 @@
+/* The Skills page: the list of skills and the settings form of the opened one. */
+.sk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  min-width: 0;
+}
+.sk [hidden] {
+  display: none;
+}
+.sk-head-line,
+.sk-head-line:empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+.sk-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sk-item {
+  min-width: 0;
+}
+.sk-row {
+  display: block;
+  width: 100%;
+  min-height: var(--row-quiet);
+  padding: var(--s3);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.sk-row:hover,
+.sk-row[aria-expanded='true'] {
+  background: var(--surface-2);
+}
+.sk-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.sk-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sk-row[aria-expanded='true'] .pill {
+  background: var(--surface);
+}
+.sk-chip {
+  padding: 1px var(--s2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-full);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: var(--lh-xs);
+  font-weight: 600;
+}
+.sk-chip.set {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sk-chip.bad {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.sk-desc {
+  margin-top: var(--s1);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.sk-item.open .sk-desc {
+  display: block;
+}
+.sk-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3) var(--s3) var(--s4);
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+.sk-path,
+.sk-help {
+  color: var(--muted);
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+.sk-title {
+  margin: 0;
+  font-size: var(--t-lg);
+}
+.sk-note {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--w-limited) 14%, transparent);
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+.sk-group {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-width: 0;
+}
+.sk select {
+  min-width: 0;
+  min-height: var(--hit);
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: var(--t-md) / var(--lh-md) var(--font-ui);
+}
+.sk-group select {
+  flex: 1;
+}
+.sk-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+.sk-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.sk-label {
+  font-weight: 600;
+  font-size: var(--t-md);
+}
+.sk-ctl {
+  min-width: 0;
+}
+.sk-ctl > input:not([type='checkbox']),
+.sk-ctl > select {
+  width: 100%;
+}
+.sk-agent-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+.sk-agent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+.sk-defrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  min-height: var(--hit);
+}
+.sk-actions {
+  position: sticky;
+  bottom: calc(-1 * var(--s4));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: var(--s3);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.sk-actions .sk-danger {
+  color: var(--danger);
+}
+@media (min-width: 720px) {
+  .sk-field {
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: var(--s1) var(--s3);
+    align-items: center;
+  }
+  .sk-field > .sk-label {
+    grid-column: 1;
+  }
+  .sk-field > :not(.sk-label) {
+    grid-column: 2;
+  }
+  .sk-agent {
+    flex-direction: row;
+    align-items: center;
+  }
+  .sk-agent select {
+    flex: 0 0 9em;
+  }
+  .sk-actions {
+    position: static;
+    padding: var(--s3) 0;
+    background: none;
+  }
+}

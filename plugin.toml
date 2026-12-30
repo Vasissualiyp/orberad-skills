@@ -1,0 +1,31 @@
+manifest = 1
+id = "skills"
+name = "Skills"
+version = "0.1.0"
+description = "Browse the skills of your coding agents and edit their settings."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[entry]
+python = "actl_skills:contributor"
+node = "actl_skills.node:contributor"
+
+[uses]
+network = []
+files = [
+  "reads ~/.claude/skills, ~/.config/opencode/skills, ~/.codex/skills and the directories in [plugins.skills] roots",
+  "writes its own state: <state>/plugins/skills/values.json and hub-cache.json",
+  "import reads a directory you name, never writes to it",
+]
+programs = []
